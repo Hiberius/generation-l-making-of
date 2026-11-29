@@ -1,0 +1,12 @@
+{
+  "name": "generation-l-making-of-tools",
+  "private": true,
+  "type": "module",
+  "description": "The tools used to film, compose and score the Generation L presentation.",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "dependencies": {
+    "playwright": "1.61.1",
+    "sharp": "0.35.5"
+  }
+}
