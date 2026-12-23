@@ -58,7 +58,9 @@ const action = readFileSync(o.action, 'utf8');
 const browser = await chromium.launch({ args: ['--disable-blink-features=AutomationControlled'] });
 const tmp = mkdtempSync(join(tmpdir(), 'capture-'));
 try {
-  const ctx = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: SCALE });
+  // a headless browser says so in its user agent, and some sites (ours included) then skip the animations
+  const userAgent = `Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${browser.version().split('.')[0]}.0.0.0 Safari/537.36`;
+  const ctx = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: SCALE, userAgent });
   const page = await ctx.newPage();
   await page.goto(o.url, { waitUntil: 'load' });
   if (o.wait) await page.waitForSelector(o.wait);

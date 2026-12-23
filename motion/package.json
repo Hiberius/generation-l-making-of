@@ -1,0 +1,8 @@
+{
+  "name": "seven-ways-to-open-a-window",
+  "private": true,
+  "type": "module",
+  "description": "How a window opened and went away in 1993, 1998, 2003, 2008, 2014, 2020 and 2026. Web Animations API, no dependencies.",
+  "license": "MIT",
+  "scripts": { "test": "node --test", "start": "python3 -m http.server 4480" }
+}

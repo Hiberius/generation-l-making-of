@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" data-year="2026">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seven ways to open a window, 1993 to 2026</title>
+<meta name="description" content="How a window opened and went away in 1993, 1998, 2003, 2008, 2014, 2020 and 2026. Web Animations API, no library.">
+<style>
+  :root {
+    --desk: #d9a3b2; --ink: #1d1a1e; --win: #fcf9fa; --bar: transparent; --line: 0; --round: 20px; --barh: 44px; --accent: #d12d6c;
+    --shadow: 0 30px 70px -24px rgba(70, 12, 36, 0.55), 0 0 0 0.5px rgba(70, 12, 36, 0.16);
+    --font: "Funnel Sans", system-ui, sans-serif; --label: rgba(255, 255, 255, 0.82); --icon-round: 14px;
+    --dock: rgba(255, 255, 255, 0.34); --dock-round: 24px; --dock-gap: 10px;
+  }
+  [data-year="1993"] { --desk: conic-gradient(from 90deg at 1px 1px, #6f6f6f 25%, #9a9a9a 0 50%, #6f6f6f 0 75%, #9a9a9a 0) 0 0 / 2px 2px; --win: #fff; --bar: repeating-linear-gradient(#000 0 1px, #fff 1px 2px) 0 50% / 100% 11px no-repeat, #fff; --line: 1px solid #000; --round: 0; --barh: 22px; --shadow: 2px 2px 0 #000; --font: "Pixelify Sans", ui-monospace, Menlo, monospace; --label: #fff; --icon-round: 0; --dock: none; }
+  [data-year="1998"] { --desk: conic-gradient(from 90deg at 1px 1px, #565da6 25%, #6168b3 0 50%, #565da6 0 75%, #6168b3 0) 0 0 / 2px 2px; --win: #fff; --bar: repeating-linear-gradient(#fff 0 1px, #9a9a9a 1px 2px) 0 50% / 100% 10px no-repeat, #ddd; --line: 1px solid #262626; --round: 0; --barh: 22px; --shadow: 1px 1px 0 #262626, inset 0 0 0 4px #ddd; --font: Verdana, Geneva, sans-serif; --label: #fff; --icon-round: 3px; --dock: none; }
+  [data-year="2003"] { --desk: linear-gradient(160deg, #e9f6fd, #8fcbe8 55%, #3f97c9); --win: repeating-linear-gradient(#fff 0 2px, #f3f5f7 2px 4px); --bar: linear-gradient(#fbfbfb, #e6e6e6 50%, #d6d6d6 51%, #eaeaea); --round: 7px 7px 0 0; --barh: 24px; --shadow: 0 0 0 1px rgba(0, 0, 0, 0.25), 0 14px 36px rgba(0, 0, 0, 0.42); --font: "Trebuchet MS", Verdana, sans-serif; --icon-round: 50%; --dock: linear-gradient(rgba(255, 255, 255, 0.74), rgba(255, 255, 255, 0.44)); --dock-round: 9px 9px 0 0; --dock-gap: 0px; }
+  [data-year="2008"] { --desk: radial-gradient(circle at 70% 20%, #6b2a74, #1b1232 55%, #0a0814); --win: #f6f6f6; --bar: linear-gradient(#ebebeb, #d1d1d1 55%, #bababa); --round: 6px 6px 0 0; --barh: 23px; --shadow: 0 0 0 1px rgba(0, 0, 0, 0.4), 0 22px 60px rgba(0, 0, 0, 0.62); --font: "Varela Round", "Trebuchet MS", sans-serif; --label: rgba(255, 255, 255, 0.9); --icon-round: 11px; --dock: linear-gradient(rgba(255, 255, 255, 0.5), rgba(150, 156, 168, 0.45)); --dock-round: 3px 3px 0 0; --dock-gap: 0px; }
+  [data-year="2014"] { --desk: linear-gradient(#7d9cb8, #e6cfc6 58%, #48597a); --win: #f7f7f7; --bar: linear-gradient(#ededed, #dfdfdf); --round: 5px; --barh: 26px; --shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.25), 0 16px 40px rgba(0, 0, 0, 0.32); --font: Roboto, "Helvetica Neue", Arial, sans-serif; --icon-round: 12px; --dock: rgba(236, 236, 236, 0.6); --dock-round: 5px 5px 0 0; --dock-gap: 0px; }
+  [data-year="2020"] { --desk: linear-gradient(140deg, #f2a0a8, #e8b1c9 45%, #8f7fd6); --win: #fff; --round: 11px; --barh: 38px; --shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.18), 0 24px 56px -12px rgba(0, 0, 0, 0.35); --font: Inter, system-ui, sans-serif; --dock-round: 18px; --dock-gap: 6px; }
+
+  * { box-sizing: border-box; margin: 0; }
+  body { height: 100dvh; overflow: hidden; background: var(--desk); color: var(--ink); font: 15px/1.5 var(--font); }
+  .desktop { position: absolute; inset: 0 0 52px; }
+  .icons { position: absolute; top: 24px; right: 24px; display: grid; gap: 18px; padding: 0; list-style: none; }
+  .icon { display: grid; justify-items: center; gap: 6px; width: 84px; padding: 0; border: 0; background: none; font: 600 12px/1.2 var(--font); color: inherit; cursor: pointer; }
+  .icon i { display: grid; place-items: center; width: 54px; height: 54px; border-radius: var(--icon-round); background: var(--accent); color: #fff; font: 700 26px/1 var(--font); }
+  .icon span { padding: 2px 7px; border-radius: calc(var(--icon-round) / 2); background: var(--label); }
+  .window { position: absolute; width: min(460px, calc(100vw - 150px)); border: var(--line); border-radius: var(--round); background: var(--win); box-shadow: var(--shadow); overflow: hidden; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: var(--barh); padding: 0 10px; background: var(--bar); }
+  .bar b { padding: 0 8px; background: inherit; background-image: none; font-size: 13px; }
+  .bar button { min-width: 24px; height: 20px; padding: 0 7px; border: 1px solid currentColor; border-radius: min(var(--icon-round), 10px); background: #fff; font: 600 11px/1 var(--font); color: inherit; cursor: pointer; }
+  .window p { min-height: 230px; padding: 26px 30px 34px; font-size: clamp(22px, 3.2vw, 34px); line-height: 1.2; text-wrap: balance; }
+  .window p[hidden] { display: none; }
+  .dock { position: absolute; left: 50%; bottom: var(--dock-gap); display: flex; gap: 8px; min-width: 74px; height: 62px; padding: 8px 10px; translate: -50% 0; border-radius: var(--dock-round); background: var(--dock); }
+  :is([data-year="1993"], [data-year="1998"]) .dock { display: none; }
+  .dock button { width: 62px; height: 46px; padding: 4px; overflow: hidden; border: 0; border-radius: 5px; background: var(--win); box-shadow: 0 1px 5px rgba(0, 0, 0, 0.35); font: 600 9px/1.2 var(--font); color: inherit; cursor: pointer; }
+  .years { position: absolute; inset: auto 0 0; display: flex; height: 52px; background: #1d1a1e; }
+  .years button { flex: 1; border: 0; background: none; color: #f3e9ed; font: 600 15px/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; cursor: pointer; }
+  .years button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .years button:focus-visible { outline-color: #fff; outline-offset: -4px; }
+  .motion-outline { z-index: 999; border: 1px solid #fff; mix-blend-mode: difference; }
+  [data-year="1993"] .motion-outline { border-style: dotted; }
+</style>
+</head>
+<body>
+<main class="desktop">
+  <h1 hidden>Seven ways to open a window</h1>
+  <ul class="icons"></ul>
+  <div class="dock" aria-label="Dock" role="group"></div>
+</main>
+<nav class="years" aria-label="Year"></nav>
+<script type="module">
+  import { YEARS } from './rules.js';
+  import { windowMotion } from './windows.js';
+
+  const APPS = [
+    ['Leads', 'Eleven people asked to be called back today.'],
+    ['Quote', 'The total is at the bottom. It is always at the bottom.'],
+    ['Phone', 'It rings differently every year. People answer it the same way.'],
+  ];
+  const root = document.documentElement;
+  const desktop = document.querySelector('.desktop');
+  const dock = document.querySelector('.dock');
+  const year = () => Number(root.dataset.year);
+  const hasDock = () => YEARS[year()].dock !== 'roll';
+  const motion = windowMotion(desktop, year);
+  const make = (tag, props, ...children) => {
+    const node = Object.assign(document.createElement(tag), props);
+    node.append(...children);
+    return node;
+  };
+  const open = new Map();
+  let z = 1;
+
+  function putAway(win, title) {
+    if (!hasDock()) {
+      const body = win.querySelector('p');
+      motion.roll(win, !body.hidden, () => { body.hidden = !body.hidden; });
+      return;
+    }
+    const item = make('button', { type: 'button', textContent: title, ariaLabel: `Restore ${title}` });
+    dock.append(item);
+    item.style.visibility = 'hidden';
+    motion.toDock(win, item, () => { win.hidden = true; item.style.visibility = ''; });
+    win.restore = () => {
+      motion.settle(win);
+      win.hidden = false;
+      motion.fromDock(win, item);
+      item.remove();
+      win.restore = null;
+    };
+    item.onclick = win.restore;
+  }
+
+  function launch(title, text, icon) {
+    const known = open.get(title);
+    if (known) {
+      known.restore?.();
+      known.style.zIndex = ++z;
+      return;
+    }
+    const win = make('section', { className: 'window', ariaLabel: title });
+    const away = make('button', { type: 'button', textContent: '–', ariaLabel: `Put ${title} away`, onclick: () => putAway(win, title) });
+    const close = make('button', { type: 'button', textContent: '×', ariaLabel: `Close ${title}`, onclick: () => { open.delete(title); motion.close(win, icon); } });
+    win.append(make('div', { className: 'bar' }, close, make('b', { textContent: title }), away), make('p', { textContent: text }));
+    win.style.cssText = `left:${40 + open.size * 46}px;top:${40 + open.size * 54}px;z-index:${++z}`;
+    win.onpointerdown = () => { win.style.zIndex = ++z; };
+    open.set(title, win);
+    desktop.append(win);
+    motion.open(win, icon);
+  }
+
+  for (const [title, text] of APPS) {
+    const picture = make('i', { textContent: title[0], ariaHidden: 'true' });
+    const button = make('button', { type: 'button', className: 'icon', onclick: () => launch(title, text, picture) }, picture, make('span', { textContent: title }));
+    document.querySelector('.icons').append(make('li', {}, button));
+  }
+
+  const years = document.querySelector('.years');
+  const travel = (to) => {
+    // no window is left behind: what is in the Dock comes out, what is rolled up opens
+    open.forEach((win) => { win.restore?.(); motion.settle(win); win.querySelector('p').hidden = false; });
+    root.dataset.year = to;
+    years.querySelectorAll('button').forEach((b) => { b.ariaPressed = String(b.textContent === String(to)); });
+  };
+  Object.keys(YEARS).forEach((y) => years.append(make('button', { type: 'button', textContent: y, onclick: () => travel(y) })));
+  travel(new URLSearchParams(location.search).get('year') in YEARS ? new URLSearchParams(location.search).get('year') : 2026);
+</script>
+</body>
+</html>
