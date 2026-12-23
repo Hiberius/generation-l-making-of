@@ -15,7 +15,7 @@ The words, the apps and the prices are the same in every year. What changes is t
 | Year | A window opens | It goes away | On the phone |
 | --- | --- | --- | --- |
 | **1993** Pixel | Dotted outlines jump from the icon, seven frames | Rolls up into its title bar | The screen redraws line by line |
-| **1998** Platinum | Solid outlines, twelve frames | Rolls up, faster | Redraws faster |
+| **1998** Platinum | Solid outlines, twelve frames | Rolls up in twelve steps | Redraws in finer lines |
 | **2003** Gel | Grows out of the icon and settles | Pours into the Dock through a funnel | Slides up in seven steps |
 | **2008** Glass | Grows, shadow and all | Lies down on the glass shelf | Grows out of its icon |
 | **2014** Flat | Pops, 160 milliseconds | Slides down | You dive into the icon |
@@ -54,7 +54,7 @@ Measured on 23 December 2026.
 | Animation libraries | 0 |
 | JavaScript | 36 KB, gzipped: desktop, phone and all seven years. Games load when you open them |
 | Largest paint | 0.3 s on a computer, 0.5 s on a phone with a slow processor and a slow line |
-| Frame rate | 60 fps while windows open, close, zoom and go into the Dock |
+| Frame rate | 60 fps in Chrome. A window can drop a frame or two as it opens |
 | Tests | 350 on the site, plus browser checks in Chromium and WebKit for every year |
 
 Astro and TypeScript, static pages on Cloudflare, a small database for the visitors' notes and photos.
@@ -91,7 +91,7 @@ If you got this far you have a rough idea of how we work. We take on:
 | | |
 | --- | --- |
 | **Lead generation** | Campaigns, forms, checks and delivery, paid per lead or per booking |
-| **Paid media** | Meta and Google accounts run by us, every hour |
+| **Paid media** | Meta and Google accounts, run by us and checked every hour |
 | **Code** | Websites, internal tools, CRMs, automations |
 | **Design** | Brand, interface, motion |
 | **Creative direction** | An idea, and somebody who sees it through to the last pixel |
